@@ -124,12 +124,6 @@ button.more:hover{color:var(--tx)}
 @media(max-width:700px){.f,.f.b{grid-template-columns:1fr 1fr}.f .n,.f .w,.f button{grid-column:1/-1}.f2.d{grid-template-columns:1fr 100px}.f2.d button{grid-column:1/-1}}
 
 /* ---------- listas ---------- */
-.row{display:grid;grid-template-columns:150px 110px 110px 1fr auto;gap:8px;align-items:center;padding:8px;margin-top:8px;background:var(--soft);border-radius:16px}
-.row.b{grid-template-columns:150px 110px 150px 1fr auto}
-.row input,.row select{padding:6px 10px;min-height:42px;background:var(--card)}
-.row .h{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
-.dow{font-size:.72rem;color:var(--mu);display:block;padding:2px 4px 0;text-transform:capitalize}
-@media(max-width:700px){.row,.row.b{grid-template-columns:1fr 1fr;gap:6px}.row .nt{grid-column:1/-1;order:5}.row .del{order:4;justify-self:end}}
 .drow{display:grid;grid-template-columns:1fr 100px auto;gap:8px;align-items:center;padding:8px;margin-top:8px;background:var(--soft);border-radius:16px}
 .drow input{background:var(--card);min-height:42px}
 .empty{color:var(--mu);text-align:center;padding:22px 0}
@@ -184,6 +178,41 @@ button.small{min-height:40px;padding:6px 14px;font-size:.84rem}
 .yc .m{height:16px;font-size:.62rem;font-weight:600;text-transform:uppercase;color:var(--mu)}
 .yc.cur .m{color:var(--tx);font-weight:800}
 .ydet{margin:10px 2px 0;font-size:.84rem;color:var(--mu);min-height:1.3em}
+
+/* ---------- cargar horas: formulario y tarjetas ---------- */
+.f.hf{grid-template-columns:150px 110px 1fr}
+.f.hf .n{grid-column:1/3}
+.f.hf button.p{grid-column:3}
+.tseg{display:flex;margin:0;width:100%}
+.tseg button{flex:1;min-height:42px}
+@media(max-width:700px){.f.hf{grid-template-columns:1fr 1fr}.f.hf .tipo{grid-column:1/-1}.f.hf .n{grid-column:1/-1}.f.hf button.p{grid-column:1/-1}}
+button.more::after{content:"›";display:inline-block;margin-left:8px;font-size:1.2rem;line-height:1;transform:rotate(90deg);transition:transform .2s}
+button.more[aria-expanded="true"]::after{transform:rotate(-90deg)}
+.lsum{margin:16px 4px 0;font-size:.8rem;font-weight:600;color:var(--mu)}
+.rw{margin-top:8px;padding:10px;background:var(--soft);border-radius:20px;animation:sube .3s ease both}
+.rw .view{display:flex;align-items:center;gap:12px;cursor:pointer}
+.dt{flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;width:54px;height:58px;border-radius:16px;background:var(--card);box-shadow:inset 0 0 0 1px var(--bd);line-height:1}
+.dt b{font-size:1.3rem;font-variant-numeric:tabular-nums}
+.dt small{margin-top:4px;font-size:.62rem;font-weight:800;text-transform:uppercase;letter-spacing:.07em;color:var(--mu)}
+.rw .mid{flex:1;min-width:0}
+.rw .hr{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.rw .hr b{font-size:1.15rem;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.pill{padding:2px 10px;border-radius:99px;background:var(--card);box-shadow:inset 0 0 0 1px var(--bd);font-size:.7rem;font-weight:800;color:var(--mu)}
+.pill.p50{box-shadow:inset 0 0 0 1.5px var(--c1);color:var(--tx);background:rgba(247,107,28,.14);background:color-mix(in srgb,var(--c1) 16%,var(--card))}
+.pill.p100{box-shadow:inset 0 0 0 1.5px var(--c2);color:var(--tx);background:rgba(194,37,92,.16);background:color-mix(in srgb,var(--c2) 18%,var(--card))}
+.pill.pg{box-shadow:inset 0 0 0 1.5px var(--ok);color:var(--tx);background:var(--card)}
+.nt2{margin-top:3px;font-size:.84rem;color:var(--mu);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ib{flex:none;display:grid;place-items:center;width:42px;height:42px;min-height:0;padding:0;border-radius:13px;background:var(--card);border-color:transparent}
+.ib svg{width:18px;height:18px}
+.ib.dg{color:var(--dg)}
+.rw .edit{display:none}
+.rw.editing{background:var(--card);box-shadow:0 0 0 2px var(--c1),var(--shadow)}
+.rw.editing .view{display:none}
+.rw.editing .edit{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.edit .wide{grid-column:1/-1}
+.edit .acts{grid-column:1/-1;display:flex;gap:8px;align-items:center}
+.edit .acts .sp{flex:1}
+.edit input,.edit select{background:var(--soft)}
 
 @media(prefers-reduced-motion:reduce){*{animation:none !important;transition:none !important}}
 </style>
@@ -250,10 +279,13 @@ button.small{min-height:40px;padding:6px 14px;font-size:.84rem}
 
   <details class="card" id="hcard" open>
     <summary><span class="ico">⏱️</span>Cargar horas<span class="sb" id="sbH"></span></summary>
-    <form class="f" id="form" autocomplete="off">
+    <form class="f hf" id="form" autocomplete="off">
       <div><label for="d">Día</label><input id="d" type="date" required></div>
       <div><label for="h">Horas</label><input id="h" inputmode="text" placeholder="2:30 o 2,5" required></div>
-      <div><label for="t">Tipo</label><select id="t"><option value="1">Común</option><option value="50">Al 50%</option><option value="100">Al 100%</option></select></div>
+      <div class="tipo"><label id="tLbl">Tipo de hora</label>
+        <div class="seg tseg" id="tSeg" role="group" aria-labelledby="tLbl"><button type="button" data-v="1" class="on">Común</button><button type="button" data-v="50">50%</button><button type="button" data-v="100">100%</button></div>
+        <input type="hidden" id="t" value="1">
+      </div>
       <div class="n"><label for="n">Nota (opcional)</label><input id="n" maxlength="120" placeholder="Ej.: cierre de mes"></div>
       <button class="p" type="submit">Agregar</button>
     </form>
@@ -638,6 +670,7 @@ button.small{min-height:40px;padding:6px 14px;font-size:.84rem}
   function renderItems() {
     var shown = items.filter(inSel).sort(desc);
     fillList($('list'), shown, function (x) { return mkRow(x, false); }, 'Todavía no hay horas cargadas en este período.', function (k) { var c = calc(k); return hm(c.tot) + ' h' + (c.neto !== null ? ' · ' + ARS(c.neto) : ''); });
+    if (shown.length && selected !== 'todos') { var rs = mk('div', 'lsum', shown.length + (shown.length === 1 ? ' registro' : ' registros') + ' · ' + txt(sum(shown)) + ' en total'); $('list').insertBefore(rs, $('list').firstChild); }
     $('list').hidden = !showList; $('bList').setAttribute('aria-expanded', String(showList));
     $('bList').textContent = (showList ? 'Ocultar' : 'Ver') + ' horas cargadas (' + shown.length + ')';
   }
@@ -718,25 +751,57 @@ button.small{min-height:40px;padding:6px 14px;font-size:.84rem}
     $('dtot').textContent = cfg.desc.length ? 'Total de descuentos: ' + fmtPct(descPct()) + '%' : 'Todavía no cargaste descuentos. Ejemplos: jubilación, obra social, sindicato.';
   }
 
-  // fila editable: horas (isBank=false) o movimiento del banco (isBank=true)
+  // fila en forma de tarjeta; se edita tocándola (horas o movimiento del banco)
+  var SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">';
+  var ICO_EDIT = SVG + '<path d="M4 20h4L19 9l-4-4L4 16v4z"/><path d="M13.5 6.5l4 4"/></svg>';
+  var ICO_DEL = SVG + '<path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 002 2h6a2 2 0 002-2l1-12M9 7V4h6v3"/></svg>';
+  function campo(texto, el, cls) { var l = mk('label', cls || '', texto); l.appendChild(el); return l; }
   function mkRow(x, isBank) {
     var arr = isBank ? bank : items, msgId = isBank ? 'bmsg' : 'msg', maxMin = isBank ? 6000 : 1440, field = isBank ? 'k' : 't';
-    var opts = isBank ? [['guardar', 'Dejar a favor'], ['usar', 'Usar'], ['cobrar', 'Cobrar']] : [['1', 'Común'], ['50', '50%'], ['100', '100%']];
-    var r = mk('div', 'row' + (isBank ? ' b' : ''));
-    var d = mk('div'), di = mk('input'); di.type = 'date'; di.value = x.date; di.setAttribute('aria-label', 'Día');
-    d.appendChild(di); d.appendChild(mk('span', 'dow', dow(x.date)));
-    var hi = mk('input', 'h'); hi.value = hm(x.min); hi.setAttribute('aria-label', 'Horas'); hi.title = 'Formato h:mm';
-    var ts = mk('select'); ts.setAttribute('aria-label', isBank ? 'Movimiento' : 'Tipo');
+    var opts = isBank ? [['guardar', 'Dejar a favor'], ['usar', 'Usar (día libre)'], ['cobrar', 'Cobrar']] : [['1', 'Común'], ['50', 'Al 50%'], ['100', 'Al 100%']];
+    var corto = { '1': 'Común', '50': '50%', '100': '100%', guardar: 'A favor', usar: 'Usado', cobrar: 'Cobrado' };
+    var tono = { '1': '', '50': ' p50', '100': ' p100', guardar: ' pg', usar: '', cobrar: ' p50' };
+    var r = mk('div', 'rw'), v = mk('div', 'view');
+
+    var dt = mk('div', 'dt');
+    dt.appendChild(mk('b', '', x.date.slice(8)));
+    dt.appendChild(mk('small', '', new Date(x.date + 'T12:00:00').toLocaleDateString('es-AR', { weekday: 'short' }).replace('.', '')));
+    var mid = mk('div', 'mid'), hr = mk('div', 'hr');
+    hr.appendChild(mk('b', '', (isBank ? (x.k === 'guardar' ? '+' : '−') : '') + hm(x.min) + ' h'));
+    hr.appendChild(mk('span', 'pill' + tono[x[field]], corto[x[field]]));
+    mid.appendChild(hr);
+    if (x.note) mid.appendChild(mk('div', 'nt2', x.note));
+    var be = mk('button', 'ib'), bd = mk('button', 'ib dg');
+    be.type = bd.type = 'button'; be.innerHTML = ICO_EDIT; bd.innerHTML = ICO_DEL;
+    be.setAttribute('aria-label', 'Editar el registro del ' + fdate(x.date)); bd.setAttribute('aria-label', 'Borrar el registro del ' + fdate(x.date));
+    v.appendChild(dt); v.appendChild(mid); v.appendChild(be); v.appendChild(bd);
+
+    var ed = mk('div', 'edit');
+    var di = mk('input'), hi = mk('input'), ts = mk('select'), ni = mk('input');
+    di.type = 'date'; di.value = x.date; hi.value = hm(x.min); hi.setAttribute('inputmode', 'text'); hi.placeholder = '2:30 o 2,5';
     opts.forEach(function (o) { var op = mk('option', '', o[1]); op.value = o[0]; ts.appendChild(op); }); ts.value = x[field];
-    var ni = mk('input'); ni.value = x.note; ni.maxLength = isBank ? 200 : 120; ni.placeholder = isBank ? 'Razón' : 'Nota'; ni.setAttribute('aria-label', isBank ? 'Razón' : 'Nota');
-    var nt = mk('div', 'nt'); nt.appendChild(ni);
-    var b = mk('button', 'x del', 'Borrar'); b.type = 'button'; b.setAttribute('aria-label', 'Borrar el registro del ' + fdate(x.date));
-    di.onchange = function () { if (!di.value) { di.value = x.date; return; } x.date = di.value; save(); render(); };
-    hi.onchange = function () { var m = parse(hi.value); if (!okMin(m, maxMin)) { hi.value = hm(x.min); say('Horas no válidas: usá 2:30, 2,5 o 45min.', false, msgId); return; } x.min = m; say('Cambio guardado.', true, msgId); save(); render(); };
-    ts.onchange = function () { x[field] = ts.value; save(); render(); };
-    ni.onchange = function () { x.note = ni.value.trim().slice(0, isBank ? 200 : 120); save(); };
-    b.onclick = function () { if (confirm('¿Borrar ' + hm(x.min) + ' h del ' + fdate(x.date) + '?')) { var i = arr.indexOf(x); if (i >= 0) arr.splice(i, 1); save(); render(); } };
-    r.appendChild(d); r.appendChild(hi); r.appendChild(ts); r.appendChild(nt); r.appendChild(b);
+    ni.value = x.note; ni.maxLength = isBank ? 200 : 120; ni.placeholder = isBank ? 'Razón' : 'Nota';
+    var acts = mk('div', 'acts'), bx = mk('button', 'x', 'Borrar'), bc = mk('button', '', 'Cancelar'), bs = mk('button', 'p', 'Guardar');
+    bx.type = bc.type = bs.type = 'button';
+    acts.appendChild(bx); acts.appendChild(mk('span', 'sp')); acts.appendChild(bc); acts.appendChild(bs);
+    ed.appendChild(campo('Día', di)); ed.appendChild(campo('Horas', hi));
+    ed.appendChild(campo(isBank ? 'Qué hice' : 'Tipo de hora', ts, 'wide')); ed.appendChild(campo(isBank ? 'Razón' : 'Nota', ni, 'wide')); ed.appendChild(acts);
+
+    function abrirEdicion() { r.classList.add('editing'); hi.focus(); hi.select(); }
+    function borrar() {
+      if (confirm('¿Borrar ' + hm(x.min) + ' h del ' + fdate(x.date) + '?')) { var k = arr.indexOf(x); if (k >= 0) arr.splice(k, 1); save(); render(); }
+    }
+    v.onclick = function (e) { if (!e.target.closest('.ib')) abrirEdicion(); };
+    be.onclick = abrirEdicion; bd.onclick = borrar; bx.onclick = borrar;
+    bc.onclick = function () { render(); };
+    bs.onclick = function () {
+      var m = parse(hi.value);
+      if (!di.value) { say('Elegí el día.', false, msgId); return; }
+      if (!okMin(m, maxMin)) { say('Horas no válidas: usá 2:30, 2,5 o 45min.', false, msgId); return; }
+      x.date = di.value; x.min = m; x[field] = ts.value; x.note = ni.value.trim().slice(0, isBank ? 200 : 120);
+      save(); say('Cambio guardado.', true, msgId); render();
+    };
+    r.appendChild(v); r.appendChild(ed);
     return r;
   }
 
@@ -774,6 +839,11 @@ button.small{min-height:40px;padding:6px 14px;font-size:.84rem}
     if (p === null) return say('Porcentaje no válido: usá un número entre 0 y 100.', false, 'dmsg');
     cfg.desc.push({ id: uid(), name: n, pct: p }); save(); $('dn').value = ''; $('dp').value = '';
     say('Descuento agregado.', true, 'dmsg'); render();
+  };
+  $('tSeg').onclick = function (e) {
+    var b = e.target.closest('button'); if (!b) return;
+    $('t').value = b.dataset.v;
+    Array.prototype.forEach.call($('tSeg').querySelectorAll('button'), function (x) { x.classList.toggle('on', x === b); });
   };
   $('bList').onclick = function () { showList = !showList; render(); };
   $('bbList').onclick = function () { showBank = !showBank; render(); };
