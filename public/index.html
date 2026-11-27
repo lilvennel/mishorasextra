@@ -4,39 +4,54 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#f76b1c">
+<meta name="theme-color" content="#0d7377">
 <meta name="description" content="Mis horitas: tus horas extra, tu sueldo y lo que te queda limpio.">
 <title>Mis horitas</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23f76b1c'/%3E%3Cstop offset='1' stop-color='%23c2255c'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='48' height='48' rx='12' fill='url(%23g)'/%3E%3Cg fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round' transform='translate(2 2) scale(.92)'%3E%3Ccircle cx='22' cy='26' r='14'/%3E%3Cpath d='M22 18v8l5 3M19 8h6M22 8v4M38 7v10M33 12h10'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%230d7377'/%3E%3Cstop offset='1' stop-color='%2314b8a6'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='48' height='48' rx='12' fill='url(%23g)'/%3E%3Cg fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round' transform='translate(2 2) scale(.92)'%3E%3Ccircle cx='22' cy='26' r='14'/%3E%3Cpath d='M22 18v8l5 3M19 8h6M22 8v4M38 7v10M33 12h10'/%3E%3C/g%3E%3C/svg%3E">
 <style>
 :root{
-  --bg:#f6f3ee;--card:#ffffff;--soft:#f3efe8;--tx:#1c1b19;--mu:#6f6b63;--bd:#e8e3d9;--ok:#16794a;--dg:#c0362c;
-  --c1:#f76b1c;--c2:#c2255c;--on:#ffffff;--sh:none;--g:linear-gradient(135deg,var(--c1),var(--c2));
-  --r:20px;--shadow:0 1px 2px rgba(30,24,14,.05),0 14px 30px -16px rgba(30,24,14,.22);
-  --font:"Segoe UI Variable","Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",sans-serif;
+  --c1:#0d7377;--c2:#14b8a6;--on:#ffffff;--sh:none;
+  --g:linear-gradient(135deg,var(--c1),var(--c2));
+  --bg:#ecfeff;--card:rgba(255,255,255,.88);--soft:rgba(248,250,252,.75);
+  --tx:#0f172a;--mu:#64748b;--bd:rgba(226,232,240,.95);
+  --ok:#059669;--dg:#dc2626;--warn:#d97706;
+  --r:20px;--shadow:0 12px 36px rgba(15,23,42,.07);
+  --font:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
 }
-@media(prefers-color-scheme:dark){:root:not([data-mode="light"]){--bg:#100e0b;--card:#1a1713;--soft:#231f19;--tx:#f3eee4;--mu:#a39d8e;--bd:#312b22;--ok:#6fd1a0;--dg:#ff8f84;--shadow:0 1px 2px rgba(0,0,0,.4),0 18px 36px -18px rgba(0,0,0,.8)}}
-:root[data-mode="dark"]{--bg:#100e0b;--card:#1a1713;--soft:#231f19;--tx:#f3eee4;--mu:#a39d8e;--bd:#312b22;--ok:#6fd1a0;--dg:#ff8f84;--shadow:0 1px 2px rgba(0,0,0,.4),0 18px 36px -18px rgba(0,0,0,.8)}
+@media(prefers-color-scheme:dark){:root:not([data-mode="light"]){
+  --bg:#0b1220;--card:rgba(30,41,59,.92);--soft:rgba(15,23,42,.55);
+  --tx:#e2e8f0;--mu:#94a3b8;--bd:rgba(51,65,85,.9);--ok:#34d399;--dg:#ff8f84;
+  --shadow:0 12px 36px rgba(0,0,0,.35)
+}}
+:root[data-mode="dark"]{
+  --bg:#0b1220;--card:rgba(30,41,59,.92);--soft:rgba(15,23,42,.55);
+  --tx:#e2e8f0;--mu:#94a3b8;--bd:rgba(51,65,85,.9);--ok:#34d399;--dg:#ff8f84;
+  --shadow:0 12px 36px rgba(0,0,0,.35)
+}
+:root[data-mode="light"]{color-scheme:light}
 *{box-sizing:border-box}
 [hidden]{display:none !important}
 html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.5 var(--font);padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);min-height:100dvh}
-body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
-  background:radial-gradient(640px 420px at 105% -8%,rgba(247,107,28,.14),transparent 70%),radial-gradient(560px 400px at -10% 32%,rgba(194,37,92,.10),transparent 70%);
-  background:radial-gradient(640px 420px at 105% -8%,color-mix(in srgb,var(--c1) 17%,transparent),transparent 70%),radial-gradient(560px 400px at -10% 32%,color-mix(in srgb,var(--c2) 12%,transparent),transparent 70%)}
-main{max-width:760px;margin:0 auto;padding:18px 14px 80px}
+body{
+  margin:0;min-height:100dvh;color:var(--tx);font:16px/1.5 var(--font);
+  padding-top:env(safe-area-inset-top,0);padding-bottom:env(safe-area-inset-bottom,0);
+  background:
+    radial-gradient(900px 480px at 15% 0%,color-mix(in srgb,var(--c1) 22%,transparent) 0%,transparent 55%),
+    radial-gradient(700px 400px at 100% 10%,color-mix(in srgb,var(--c2) 18%,transparent) 0%,transparent 50%),
+    linear-gradient(165deg,var(--bg),color-mix(in srgb,var(--bg) 70%,#f8fafc) 50%,color-mix(in srgb,var(--bg) 85%,#eef2ff));
+}
+main{max-width:1080px;margin:0 auto;padding:18px 14px 96px}
 h1,h2,p{margin:0}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 
-/* ---------- cabecera ---------- */
-.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px;flex-wrap:wrap}
 .brand{display:flex;align-items:center;gap:12px;min-width:0}
-.logo{flex:none;width:48px;height:48px;border-radius:15px;background:var(--g);color:var(--on);text-shadow:var(--sh);display:grid;place-items:center;box-shadow:0 12px 26px -12px var(--c2)}
-.logo svg{width:30px;height:30px}
+.logo{flex:none;width:44px;height:44px;border-radius:14px;background:var(--g);color:var(--on);text-shadow:var(--sh);display:grid;place-items:center;box-shadow:0 8px 18px color-mix(in srgb,var(--c1) 35%,transparent)}
+.logo svg{width:26px;height:26px}
 .brand-t{min-width:0}
-h1{font-size:1.5rem;font-weight:800;letter-spacing:-.02em;line-height:1.1}
+h1{font-size:1.15rem;font-weight:800;letter-spacing:-.02em;line-height:1.15}
 .sub{color:var(--mu);font-size:.8rem;margin-top:2px}
-.chip{flex:none;display:flex;align-items:center;gap:8px;max-width:52vw;min-height:44px;padding:5px 14px 5px 6px;border-radius:99px;background:var(--card);border:1px solid var(--bd);box-shadow:var(--shadow);font-weight:600;font-size:.85rem;cursor:pointer}
+.chip{flex:none;display:flex;align-items:center;gap:8px;max-width:52vw;min-height:44px;padding:5px 14px 5px 6px;border-radius:99px;background:var(--card);border:1px solid var(--bd);backdrop-filter:blur(12px);box-shadow:var(--shadow);font-weight:600;font-size:.85rem;cursor:pointer;color:var(--tx)}
 .chip .av{flex:none;width:32px;height:32px;border-radius:50%;background:var(--g);color:var(--on);text-shadow:var(--sh);display:grid;place-items:center;font-weight:800;font-size:.9rem}
 .chip .cl{flex:none;width:32px;height:32px;border-radius:50%;background:var(--soft);display:grid;place-items:center}
 .chip .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -46,175 +61,144 @@ h1{font-size:1.5rem;font-weight:800;letter-spacing:-.02em;line-height:1.1}
 .dot.err{background:var(--dg)}
 @keyframes pulso{50%{opacity:.3}}
 
-/* ---------- tarjetas ---------- */
-.card{background:var(--card);border:1px solid var(--bd);border-radius:var(--r);padding:18px;margin-bottom:14px;box-shadow:var(--shadow);animation:sube .4s ease both}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:var(--r);padding:18px;margin-bottom:14px;box-shadow:var(--shadow);backdrop-filter:blur(12px);animation:sube .35s ease both}
 @keyframes sube{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 h2.ttl,summary{display:flex;align-items:center;gap:11px;font-size:1.02rem;font-weight:700;letter-spacing:-.01em}
 summary{cursor:pointer;list-style:none;min-height:34px}
 summary::-webkit-details-marker{display:none}
 summary::after{content:"›";margin-left:6px;font-size:1.5rem;line-height:1;color:var(--mu);transition:transform .2s}
-.sb{margin-left:auto;font-size:.8rem;font-weight:600;color:var(--mu);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:none}
-details[open]>summary .sb{opacity:0}
-.fold{display:flex;justify-content:flex-end;margin:-6px 0 6px}
-button.link{min-height:34px;padding:4px 10px;background:none;border:0;color:var(--mu);font-size:.82rem;text-decoration:underline;text-underline-offset:3px}
 details[open]>summary::after{transform:rotate(90deg)}
-details[open]>summary{margin-bottom:10px}
-.ico{flex:none;width:36px;height:36px;border-radius:12px;display:grid;place-items:center;font-size:1.05rem;background:var(--soft);background:color-mix(in srgb,var(--c1) 14%,var(--soft))}
-.lbl{font-size:.7rem;text-transform:uppercase;letter-spacing:.09em;color:var(--mu);font-weight:600}
-label{display:block;font-size:.76rem;color:var(--mu);font-weight:600;margin-bottom:4px}
-input,select,button{font:inherit;color:inherit}
-input,select{width:100%;padding:9px 12px;border:1px solid var(--bd);border-radius:13px;background:var(--soft);min-height:46px;transition:border-color .15s,box-shadow .15s}
-input[type=color]{padding:4px;cursor:pointer}
-input:focus,select:focus{outline:none;border-color:var(--c1);box-shadow:0 0 0 3px rgba(247,107,28,.2);box-shadow:0 0 0 3px color-mix(in srgb,var(--c1) 28%,transparent)}
-button:focus-visible,summary:focus-visible{outline:2px solid var(--tx);outline-offset:2px}
-button{cursor:pointer;border:1px solid var(--bd);background:var(--card);border-radius:13px;padding:9px 16px;min-height:46px;font-weight:600;font-size:.92rem;transition:transform .1s,background .15s,border-color .15s,filter .15s}
-button:hover{background:var(--soft)}
-button:active{transform:scale(.97)}
-button.p{background:var(--g);border-color:transparent;color:var(--on);text-shadow:var(--sh);font-weight:700;box-shadow:0 10px 22px -12px var(--c2)}
-button.p:hover{filter:brightness(1.07);background:var(--g)}
-button.x{color:var(--dg);padding:6px 12px;min-height:38px;background:transparent}
-button.more{width:100%;margin-top:14px;background:var(--soft);border:1px dashed var(--bd);color:var(--mu);font-size:.88rem}
-button.more:hover{color:var(--tx)}
-.hint{font-size:.78rem;color:var(--mu);margin:8px 0 0}
-.msg{font-size:.85rem;min-height:1.2em;margin:8px 0 0;color:var(--dg)}
+.sb{margin-left:auto;font-size:.8rem;font-weight:600;color:var(--mu);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:none}
+details[open]>summary .sb{opacity:.55}
+.ico{flex:none;width:36px;height:36px;border-radius:12px;display:grid;place-items:center;background:color-mix(in srgb,var(--c1) 12%,var(--soft));font-size:1.05rem}
+
+.hint{color:var(--mu);font-size:.82rem;margin-top:10px;line-height:1.45}
+.msg{margin-top:10px;font-size:.85rem;font-weight:650;min-height:1.2em}
 .msg.ok{color:var(--ok)}
-.bwarn{color:var(--dg);font-size:.85rem;margin:10px 0 0}
-.warn{background:rgba(192,54,44,.1);border:1px solid var(--dg);border-radius:14px;padding:10px 14px;font-size:.85rem;margin-bottom:14px}
+.warn{color:var(--dg);font-size:.85rem;margin:10px 0 0}
+.bwarn{color:var(--warn);font-size:.85rem;font-weight:650;margin:8px 0}
 
-/* ---------- navegación de meses ---------- */
-.nav{position:sticky;top:8px;z-index:20;display:grid;grid-template-columns:46px 1fr 46px;gap:8px;align-items:center;padding:8px;border-radius:22px;background:rgba(255,255,255,.85);background:color-mix(in srgb,var(--card) 84%,transparent);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
-#mPrev,#mNext{padding:0;font-size:1.5rem;line-height:1;min-height:46px;background:var(--soft);border-color:transparent}
-.nav select{font-weight:700;text-align:center;text-align-last:center;background:var(--soft);border-color:transparent}
+button,input,select{font:inherit;color:var(--tx)}
+button{cursor:pointer}
+input,select{width:100%;padding:11px 13px;border-radius:12px;border:1px solid var(--bd);background:var(--soft);outline:none}
+input:focus,select:focus{border-color:var(--c2);box-shadow:0 0 0 3px color-mix(in srgb,var(--c2) 22%,transparent)}
+label{display:block;font-size:.78rem;font-weight:650;color:var(--mu);margin-bottom:6px}
+button.p,button[type=submit].p,.btn-p{
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  padding:11px 18px;border-radius:12px;border:0;font-weight:700;
+  background:var(--g);color:var(--on);text-shadow:var(--sh);
+  box-shadow:0 8px 18px color-mix(in srgb,var(--c1) 28%,transparent)
+}
+button:not(.p):not(.link):not(.more):not(.ib):not(.x):not(.mchip):not(.on){
+  padding:10px 14px;border-radius:12px;border:1px solid var(--bd);background:var(--card);font-weight:650
+}
+button.x{color:var(--dg);border-color:color-mix(in srgb,var(--dg) 25%,var(--bd))}
+button.link{min-height:34px;padding:4px 10px;background:none;border:0;color:var(--mu);font-size:.82rem;text-decoration:underline;text-underline-offset:3px}
+button.more{width:100%;margin-top:10px;padding:10px;border-radius:12px;border:1px dashed var(--bd);background:transparent;color:var(--mu);font-weight:650}
+button.small{font-size:.82rem;padding:8px 12px}
+
+.nav{position:sticky;top:8px;z-index:20;display:grid;grid-template-columns:46px 1fr 46px;gap:8px;align-items:center;padding:8px;border-radius:999px;background:var(--card);border:1px solid var(--bd);backdrop-filter:blur(16px);box-shadow:var(--shadow);margin-bottom:14px}
+#mPrev,#mNext{padding:0;font-size:1.5rem;line-height:1;min-height:46px;background:var(--soft);border:1px solid transparent;border-radius:999px}
+.nav select{font-weight:700;text-align:center;text-align-last:center;background:var(--soft);border-color:transparent;border-radius:999px}
 .past{grid-column:1/-1;display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:var(--soft);border-radius:14px;padding:6px 6px 6px 14px;font-size:.84rem;color:var(--mu)}
-.past button{min-height:34px;padding:4px 14px;font-size:.82rem;border-radius:99px}
 
-/* ---------- resumen ---------- */
-.hero{position:relative;overflow:hidden;background:var(--g);color:var(--on);text-shadow:var(--sh);border-radius:28px;padding:22px 20px 20px;margin:14px 0;box-shadow:0 26px 50px -26px var(--c2);animation:sube .4s ease both}
+.hero{position:relative;overflow:hidden;background:var(--g);color:var(--on);text-shadow:var(--sh);border-radius:22px;padding:22px 20px 18px;margin:0 0 14px;box-shadow:0 16px 40px color-mix(in srgb,var(--c1) 28%,transparent)}
 .hero::before{content:"";position:absolute;width:280px;height:280px;right:-90px;top:-120px;border-radius:50%;background:rgba(255,255,255,.12)}
 .hero::after{content:"";position:absolute;width:160px;height:160px;left:-60px;bottom:-90px;border-radius:50%;background:rgba(255,255,255,.08)}
 .hero>*{position:relative;z-index:1}
 .hero .wm{position:absolute;z-index:0;right:16px;top:16px;width:92px;height:92px;opacity:.17;color:var(--on)}
-.hero .lbl{color:inherit;opacity:.9}
-.big{font-size:clamp(2.5rem,10vw,3.3rem);font-weight:800;letter-spacing:-.03em;line-height:1.05;margin:4px 0 12px;font-variant-numeric:tabular-nums}
-.pills{display:flex;flex-wrap:wrap;gap:6px}
-.pills span{background:rgba(255,255,255,.2);background:color-mix(in srgb,var(--on) 17%,transparent);border-radius:99px;padding:3px 12px;font-size:.8rem;font-weight:700}
-.hnote{font-size:.82rem;margin-top:12px;opacity:.95}
-.hgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
-.hgrid>div{background:rgba(255,255,255,.17);background:color-mix(in srgb,var(--on) 13%,transparent);border:1px solid rgba(255,255,255,.18);border-radius:18px;padding:12px 14px;backdrop-filter:blur(6px)}
-.hgrid .l{font-size:.68rem;text-transform:uppercase;letter-spacing:.07em;opacity:.92;font-weight:600;white-space:nowrap}
-.hgrid b{display:block;font-size:1.12rem;font-variant-numeric:tabular-nums;margin-top:2px;white-space:nowrap}
-.hgrid .net{grid-column:1/-1;background:rgba(255,255,255,.25);background:color-mix(in srgb,var(--on) 20%,transparent);padding:14px 16px}
-.hgrid .net b{font-size:clamp(1.8rem,7vw,2.3rem);font-weight:800;letter-spacing:-.02em;line-height:1.15}
+.hero .lbl{color:inherit;opacity:.9;font-size:.8rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em}
+.hero .big{font-size:2.1rem;font-weight:800;letter-spacing:-.03em;margin:6px 0 8px}
+.pills{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.pills span{background:rgba(255,255,255,.2);border-radius:99px;padding:4px 12px;font-size:.78rem;font-weight:700}
+.hnote{opacity:.92;font-size:.84rem;margin-top:6px}
+.hgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.hgrid>div{background:rgba(255,255,255,.17);border:1px solid rgba(255,255,255,.18);border-radius:16px;padding:12px 14px;backdrop-filter:blur(6px)}
+.hgrid .l{display:block;font-size:.72rem;opacity:.9;font-weight:700;text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px}
+.hgrid b{font-size:1.15rem;font-weight:800}
+.hgrid .net{grid-column:1/-1;background:rgba(255,255,255,.25);padding:14px 16px}
 
-/* ---------- chips de meses ---------- */
-.chips{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 14px;margin:0 -2px;scrollbar-width:none}
-.chips::-webkit-scrollbar{display:none}
-.mchip{flex:none;min-width:96px;text-align:left;min-height:0;padding:9px 14px;border-radius:16px;box-shadow:var(--shadow)}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 10px;margin-bottom:6px;-webkit-overflow-scrolling:touch}
+.mchip{flex:none;min-width:108px;padding:10px 12px;border-radius:16px;border:1px solid var(--bd);background:var(--card);text-align:left;box-shadow:var(--shadow)}
 .mchip span{display:block;font-size:.72rem;color:var(--mu);font-weight:500}
-.mchip b{display:block;font-size:.95rem}
+.mchip b{display:block;font-size:.95rem;margin:2px 0}
 .mchip.on{background:var(--g);color:var(--on);text-shadow:var(--sh);border-color:transparent}
 .mchip.on span{color:inherit;opacity:.92}
 
-/* ---------- formularios ---------- */
-.f{display:grid;grid-template-columns:150px 110px 130px 1fr auto;gap:10px;align-items:end;margin-top:14px}
-.f.b{grid-template-columns:150px 110px 200px 1fr auto}
-.f2{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:end;margin-top:10px}
-.f2.d{grid-template-columns:1fr 120px auto}
-.f3{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
-@media(max-width:700px){.f,.f.b{grid-template-columns:1fr 1fr}.f .n,.f .w,.f button{grid-column:1/-1}.f2.d{grid-template-columns:1fr 100px}.f2.d button{grid-column:1/-1}}
+.fold{display:flex;justify-content:flex-end;margin-bottom:8px}
 
-/* ---------- listas ---------- */
-.drow{display:grid;grid-template-columns:1fr 100px auto;gap:8px;align-items:center;padding:8px;margin-top:8px;background:var(--soft);border-radius:16px}
-.drow input{background:var(--card);min-height:42px}
+.f,.hf,.f2,.f3,.b,.d{display:grid;gap:12px;margin-top:12px}
+.f2{grid-template-columns:1fr 1fr}
+.f3{grid-template-columns:1fr 1fr auto;align-items:end}
+.hf{grid-template-columns:1fr 1fr}
+.hf .tipo{grid-column:1/-1}
+.hf .n{grid-column:1/-1}
+.b{grid-template-columns:1fr 1fr}
+.b .w,.b .n{grid-column:1/-1}
+.d{grid-template-columns:1fr 1fr auto;align-items:end}
+
+.seg,.tseg{display:flex;gap:4px;padding:4px;border-radius:12px;background:var(--soft);border:1px solid var(--bd);flex-wrap:wrap}
+.seg button,.tseg button{flex:1;min-width:88px;padding:9px 8px;border:0;border-radius:10px;background:transparent;color:var(--mu);font-weight:700;font-size:.82rem}
+.seg button.on,.tseg button.on{background:var(--g);color:var(--on);text-shadow:var(--sh);box-shadow:0 4px 12px color-mix(in srgb,var(--c1) 28%,transparent)}
+
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.stats>div{padding:12px;border-radius:14px;background:var(--soft);border:1px solid var(--bd)}
+.stats .lbl,.stats span.lbl{display:block;font-size:.72rem;color:var(--mu);font-weight:700;text-transform:uppercase;letter-spacing:.04em}
+.stats b{display:block;margin-top:4px;font-size:1.05rem}
+
+.rw{display:flex;align-items:center;gap:10px;padding:12px;border-radius:14px;background:var(--soft);border:1px solid var(--bd);margin-bottom:8px}
+.rw .view{display:flex;align-items:center;gap:10px;flex:1;min-width:0}
+.nt2{margin-top:3px;font-size:.84rem;color:var(--mu);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ib{flex:none;display:grid;place-items:center;width:42px;height:42px;padding:0;border-radius:13px;background:var(--card);border:1px solid var(--bd)}
+.ib.dg{color:var(--dg)}
+.pill{padding:2px 10px;border-radius:99px;background:var(--card);box-shadow:inset 0 0 0 1px var(--bd);font-size:.7rem;font-weight:800;color:var(--mu)}
+.pill.p50{box-shadow:inset 0 0 0 1.5px var(--c1);color:var(--tx);background:color-mix(in srgb,var(--c1) 16%,var(--card))}
+.pill.p100{box-shadow:inset 0 0 0 1.5px var(--c2);color:var(--tx);background:color-mix(in srgb,var(--c2) 18%,var(--card))}
 .empty{color:var(--mu);text-align:center;padding:22px 0}
-.mh{display:flex;justify-content:space-between;gap:10px;font-weight:700;margin-top:18px;padding:0 4px;font-size:.9rem}
-.mh span:last-child{font-variant-numeric:tabular-nums;color:var(--mu);font-weight:600}
-.tools{display:flex;gap:8px;flex-wrap:wrap}
-.tools button{font-size:.85rem;padding:7px 14px;min-height:42px}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:14px}
-@media(max-width:700px){.stats{grid-template-columns:1fr 1fr}}
-.stats div{background:var(--soft);border-radius:16px;padding:10px 12px}
-.stats .lbl{font-size:.64rem}
-.stats b{display:block;font-size:1rem;font-variant-numeric:tabular-nums;margin-top:2px}
+.mh{display:flex;justify-content:space-between;gap:10px;padding:8px 4px;font-size:.8rem;font-weight:700;color:var(--mu)}
+.lsum{font-size:.84rem;color:var(--mu);margin-bottom:8px;font-weight:650}
+.drow{display:grid;grid-template-columns:1fr 100px auto;gap:8px;align-items:center;margin-bottom:8px}
+.hol{display:flex;align-items:center;gap:12px;padding:10px;border-radius:14px;background:var(--soft);border:1px solid var(--bd);margin-bottom:8px}
+.hol.off .tx b{color:var(--mu);text-decoration:line-through}
+.hol .tx{flex:1;min-width:0}
+.hol small{display:block;color:var(--mu);font-size:.74rem;line-height:1.35}
+.sw{position:relative;width:44px;height:26px;flex:none}
+.sw input{opacity:0;position:absolute;inset:0}
+.sw i{display:block;width:44px;height:26px;border-radius:99px;background:rgba(148,163,184,.35);transition:.2s}
+.sw i::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:.2s;box-shadow:0 1px 3px rgba(0,0,0,.2)}
+.sw input:checked+i{background:var(--c1)}
+.sw input:checked+i::after{transform:translateX(18px)}
+
+.tools{display:flex;flex-wrap:wrap;gap:8px}
 .bk{font-size:.8rem;color:var(--mu);margin:12px 0 0}
 .bk.late{color:var(--dg);font-weight:600}
 .swatch{height:52px;border-radius:16px;background:var(--g);margin-top:14px;box-shadow:0 14px 28px -16px var(--c2)}
-.presets{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
-.presets button{width:44px;height:44px;min-height:0;padding:0;border-radius:50%;border:3px solid var(--card);box-shadow:0 0 0 1px var(--bd),0 6px 14px -6px rgba(0,0,0,.4)}
-.presets button:hover{transform:scale(1.1)}
+.presets{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.presets button{border:1px solid var(--bd);background:var(--card);border-radius:999px;padding:7px 12px;font-size:.78rem;font-weight:700}
+.ychart{display:grid;grid-template-columns:repeat(auto-fill,minmax(28px,1fr));gap:6px;align-items:end;min-height:120px;margin:12px 0}
+.ychart button{border:0;background:color-mix(in srgb,var(--c1) 35%,var(--soft));border-radius:8px 8px 4px 4px;min-height:8px;padding:0}
+.ychart button.on{background:var(--g)}
 
-
-/* ---------- feriados con interruptor ---------- */
-.f2.h{grid-template-columns:1fr 1fr auto}
-@media(max-width:700px){.f2.h{grid-template-columns:1fr 1fr}.f2.h button{grid-column:1/-1}}
-button.small{min-height:40px;padding:6px 14px;font-size:.84rem}
-.hol{display:flex;align-items:center;gap:12px;padding:8px 12px;margin-top:8px;background:var(--soft);border-radius:14px}
-.hol .tx{flex:1;min-width:0;font-size:.92rem}
-.hol small{display:block;color:var(--mu);font-size:.74rem;line-height:1.35}
-.hol.off .tx b{color:var(--mu);font-weight:600;text-decoration:line-through;text-decoration-thickness:1px}
-.sw{position:relative;flex:none;display:block;width:46px;height:28px;margin:0}
-.sw input{position:absolute;inset:0;z-index:1;width:100%;height:100%;min-height:0;padding:0;margin:0;border:0;opacity:0;cursor:pointer}
-.sw i{position:absolute;inset:0;border-radius:99px;background:var(--bd);transition:background .2s}
-.sw i::after{content:"";position:absolute;left:3px;top:3px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.35);transition:transform .2s}
-.sw input:checked+i{background:var(--g)}
-.sw input:checked+i::after{transform:translateX(18px)}
-.sw input:focus-visible+i{outline:2px solid var(--tx);outline-offset:2px}
-
-/* ---------- resumen anual ---------- */
-.ybar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:6px}
-#yPrev,#yNext{width:42px;min-height:42px;padding:0;font-size:1.4rem;line-height:1;background:var(--soft);border-color:transparent}
-#yTit{min-width:58px;text-align:center;font-size:1.15rem;font-variant-numeric:tabular-nums}
-.seg{display:inline-flex;margin-left:auto;background:var(--soft);border-radius:14px;padding:3px;gap:2px}
-.seg button{min-height:38px;padding:4px 13px;border:0;background:none;border-radius:11px;font-size:.84rem;color:var(--mu);box-shadow:none}
-.seg button.on{background:var(--g);color:var(--on);text-shadow:var(--sh)}
-.ychart{display:grid;grid-template-columns:repeat(12,1fr);gap:3px;height:220px;margin-top:16px}
-.yc{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:4px;min-width:0;min-height:0;padding:4px 0 2px;border:0;background:none;border-radius:12px}
-.yc:hover,.yc.sel{background:var(--soft)}
-.yc .v{height:15px;font-size:.62rem;font-weight:700;white-space:nowrap;color:var(--tx);font-variant-numeric:tabular-nums}
-.yc .t{flex:1;width:100%;min-height:0;display:flex;align-items:flex-end;justify-content:center}
-.yc .br{display:block;width:100%;max-width:24px;min-height:3px;border-radius:8px 8px 4px 4px;background:var(--g)}
-.yc.zero .br{background:var(--bd)}
-.yc.best .br{box-shadow:0 0 0 2px var(--card),0 0 0 4px var(--c1)}
-.yc .m{height:16px;font-size:.62rem;font-weight:600;text-transform:uppercase;color:var(--mu)}
-.yc.cur .m{color:var(--tx);font-weight:800}
-.ydet{margin:10px 2px 0;font-size:.84rem;color:var(--mu);min-height:1.3em}
-
-/* ---------- cargar horas: formulario y tarjetas ---------- */
-.f.hf{grid-template-columns:150px 110px 1fr}
-.f.hf .n{grid-column:1/3}
-.f.hf button.p{grid-column:3}
-.tseg{display:flex;margin:0;width:100%}
-.tseg button{flex:1;min-height:42px}
-@media(max-width:700px){.f.hf{grid-template-columns:1fr 1fr}.f.hf .tipo{grid-column:1/-1}.f.hf .n{grid-column:1/-1}.f.hf button.p{grid-column:1/-1}}
-button.more::after{content:"›";display:inline-block;margin-left:8px;font-size:1.2rem;line-height:1;transform:rotate(90deg);transition:transform .2s}
-button.more[aria-expanded="true"]::after{transform:rotate(-90deg)}
-.lsum{margin:16px 4px 0;font-size:.8rem;font-weight:600;color:var(--mu)}
-.rw{margin-top:8px;padding:10px;background:var(--soft);border-radius:20px;animation:sube .3s ease both}
-.rw .view{display:flex;align-items:center;gap:12px;cursor:pointer}
-.dt{flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;width:54px;height:58px;border-radius:16px;background:var(--card);box-shadow:inset 0 0 0 1px var(--bd);line-height:1}
-.dt b{font-size:1.3rem;font-variant-numeric:tabular-nums}
-.dt small{margin-top:4px;font-size:.62rem;font-weight:800;text-transform:uppercase;letter-spacing:.07em;color:var(--mu)}
-.rw .mid{flex:1;min-width:0}
-.rw .hr{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.rw .hr b{font-size:1.15rem;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
-.pill{padding:2px 10px;border-radius:99px;background:var(--card);box-shadow:inset 0 0 0 1px var(--bd);font-size:.7rem;font-weight:800;color:var(--mu)}
-.pill.p50{box-shadow:inset 0 0 0 1.5px var(--c1);color:var(--tx);background:rgba(247,107,28,.14);background:color-mix(in srgb,var(--c1) 16%,var(--card))}
-.pill.p100{box-shadow:inset 0 0 0 1.5px var(--c2);color:var(--tx);background:rgba(194,37,92,.16);background:color-mix(in srgb,var(--c2) 18%,var(--card))}
-.pill.pg{box-shadow:inset 0 0 0 1.5px var(--ok);color:var(--tx);background:var(--card)}
-.nt2{margin-top:3px;font-size:.84rem;color:var(--mu);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.ib{flex:none;display:grid;place-items:center;width:42px;height:42px;min-height:0;padding:0;border-radius:13px;background:var(--card);border-color:transparent}
-.ib svg{width:18px;height:18px}
-.ib.dg{color:var(--dg)}
-.rw .edit{display:none}
-.rw.editing{background:var(--card);box-shadow:0 0 0 2px var(--c1),var(--shadow)}
-.rw.editing .view{display:none}
-.rw.editing .edit{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.edit .wide{grid-column:1/-1}
-.edit .acts{grid-column:1/-1;display:flex;gap:8px;align-items:center}
-.edit .acts .sp{flex:1}
-.edit input,.edit select{background:var(--soft)}
-
+@media(max-width:860px){
+  .f2,.f3,.stats,.d{grid-template-columns:1fr 1fr}
+  .hf{grid-template-columns:1fr 1fr}
+}
+@media(max-width:560px){
+  main{padding:12px 10px 100px}
+  h1{font-size:1.05rem}
+  .hero .big{font-size:1.75rem}
+  .hgrid{grid-template-columns:1fr 1fr}
+  .f,.f2,.f3,.hf,.b,.d,.stats{grid-template-columns:1fr !important}
+  .drow{grid-template-columns:1fr}
+  .chip{max-width:48vw;font-size:.8rem}
+  .nav{top:4px}
+  .card{padding:14px;border-radius:16px}
+  .seg button,.tseg button{min-width:calc(33% - 4px)}
+}
 @media(prefers-reduced-motion:reduce){*{animation:none !important;transition:none !important}}
+.dock a:hover{background:color-mix(in srgb,var(--c1) 12%,transparent);color:var(--c1)}
+.dock a:target,.dock a:focus{outline:none}
+html{scroll-behavior:smooth}
 </style>
 </head>
 <body>
@@ -224,10 +208,21 @@ button.more[aria-expanded="true"]::after{transform:rotate(-90deg)}
       <div class="logo" aria-hidden="true">
         <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><circle cx="22" cy="26" r="14"/><path d="M22 18v8l5 3M19 8h6M22 8v4M38 7v10M33 12h10"/></svg>
       </div>
-      <div class="brand-t"><h1>Mis horitas</h1><p class="sub">Tus horas extra, claras y limpias</p></div>
+      <div class="brand-t"><h1>Mis horitas</h1><p class="sub">Tus horas, claras y limpias</p></div>
     </div>
     <button class="chip" id="acc" type="button" aria-label="Cuenta y nube"></button>
   </header>
+
+  <div class="dock-wrap" style="display:flex;justify-content:center;margin-bottom:14px">
+    <nav class="dock" aria-label="Secciones" style="display:inline-flex;flex-wrap:wrap;justify-content:center;gap:2px;padding:6px;border-radius:999px;background:var(--card);border:1px solid var(--bd);box-shadow:var(--shadow);backdrop-filter:blur(16px);max-width:100%">
+      <a href="#ccard" style="text-decoration:none;color:var(--mu);display:flex;flex-direction:column;align-items:center;gap:2px;min-width:56px;padding:8px 6px;border-radius:999px;font-size:.62rem;font-weight:700">Cuenta</a>
+      <a href="#hcard" style="text-decoration:none;color:var(--mu);display:flex;flex-direction:column;align-items:center;gap:2px;min-width:56px;padding:8px 6px;border-radius:999px;font-size:.62rem;font-weight:700">Horas</a>
+      <a href="#mcard" style="text-decoration:none;color:var(--mu);display:flex;flex-direction:column;align-items:center;gap:2px;min-width:56px;padding:8px 6px;border-radius:999px;font-size:.62rem;font-weight:700">Saldo</a>
+      <a href="#fcard" style="text-decoration:none;color:var(--mu);display:flex;flex-direction:column;align-items:center;gap:2px;min-width:56px;padding:8px 6px;border-radius:999px;font-size:.62rem;font-weight:700">Faltas</a>
+      <a href="#acard" style="text-decoration:none;color:var(--mu);display:flex;flex-direction:column;align-items:center;gap:2px;min-width:56px;padding:8px 6px;border-radius:999px;font-size:.62rem;font-weight:700">Aguinaldo</a>
+      <a href="#kcard" style="text-decoration:none;color:var(--mu);display:flex;flex-direction:column;align-items:center;gap:2px;min-width:56px;padding:8px 6px;border-radius:999px;font-size:.62rem;font-weight:700">Colores</a>
+    </nav>
+  </div>
   <div class="warn" id="warn" hidden>Este navegador no permite guardar datos acá. Usá «Descargar copia» o entrá con tu cuenta para no perder nada.</div>
 
   <section class="card" id="ccard">
@@ -266,11 +261,13 @@ button.more[aria-expanded="true"]::after{transform:rotate(-90deg)}
     <div class="pills" id="hPills"></div>
     <p class="hnote" id="hNote"></p>
     <div class="hgrid" id="hMoney">
-      <div><span class="l">Bruto</span><b id="hGross"></b></div>
+      <div><span class="l">Sueldo bruto</span><b id="hGross"></b></div>
+      <div><span class="l">Extras</span><b id="hExtras"></b></div>
       <div><span class="l" id="hDescL">Descuentos</span><b id="hDesc"></b></div>
       <div class="net"><span class="l">Te queda limpio</span><b id="hNeto"></b></div>
     </div>
     <p class="hnote" id="hNoSal" hidden></p>
+    <p class="hnote" id="hDet" hidden style="opacity:.95;margin-top:10px;font-size:.84rem"></p>
   </section>
 
   <div class="chips" id="months" aria-label="Meses"></div>
@@ -296,13 +293,27 @@ button.more[aria-expanded="true"]::after{transform:rotate(-90deg)}
   </details>
   <details class="card" id="mcard" open>
     <summary><span class="ico">💵</span><span id="mTitle"></span><span class="sb" id="sbM"></span></summary>
-    <div class="f2">
-      <div><label for="sal">Sueldo fijo mensual bruto ($)</label><input id="sal" inputmode="decimal" placeholder="Ej.: 1.250.000"></div>
-      <button class="p" id="bSal" type="button">Guardar sueldo</button>
+    <div class="seg" id="paySeg" role="group" aria-label="Modo de cálculo" style="margin:8px 0 14px">
+      <button type="button" data-m="mensual" class="on">Sueldo mensual</button>
+      <button type="button" data-m="hora">Precio hora gremio</button>
     </div>
-    <p class="hint" id="salHint"></p>
+    <div id="boxMensual">
+      <div class="f2">
+        <div><label for="sal">Sueldo fijo mensual bruto ($)</label><input id="sal" inputmode="decimal" placeholder="Ej.: 1.250.000"></div>
+        <button class="p" id="bSal" type="button">Guardar sueldo</button>
+      </div>
+      <p class="hint" id="salHint"></p>
+    </div>
+    <div id="boxHora" hidden>
+      <div class="f2">
+        <div><label for="ph">Precio de la hora (planilla / gremio) ($)</label><input id="ph" inputmode="decimal" placeholder="Ej.: 8.500"></div>
+        <div><label for="gr">Gremio / convenio (opcional)</label><input id="gr" maxlength="60" placeholder="Ej.: UTEDYC"></div>
+      </div>
+      <p style="margin:10px 0 0"><button class="p" id="bPh" type="button">Guardar precio hora</button></p>
+      <p class="hint">El bruto del mes = horas comunes × precio + 50% × 1,5 + 100% × 2. Las faltas restan horas × precio.</p>
+    </div>
     <div class="stats" id="stats"></div>
-    <p class="hint">Valor de la hora = sueldo ÷ horas laborables del mes. El 50% se paga 1,5 veces la hora y el 100% el doble.</p>
+    <p class="hint">En modo mensual: valor hora = sueldo ÷ horas laborables. El 50% se paga 1,5 veces y el 100% el doble. El inicio muestra sueldo + extras − faltas.</p>
 
     <div class="lbl" style="margin-top:20px">Feriados del mes</div>
     <p class="hint" style="margin-top:2px">Se traen solos los feriados de Argentina de cada año. Se cobran igual, pero no cuentan como horas laborables. Activá o desactivá cada uno según si en tu trabajo se cuenta o no.</p>
@@ -328,6 +339,33 @@ button.more[aria-expanded="true"]::after{transform:rotate(-90deg)}
     <p class="hint" id="dtot"></p>
     <p class="msg" id="dmsg" role="status"></p>
   </details>
+  <details class="card" id="fcard" open>
+    <summary><span class="ico">⚠️</span>Horas perdidas / faltas<span class="sb" id="sbF"></span></summary>
+    <p class="hint" style="margin-top:6px">Registrá el día y las horas que no trabajaste. Se descuenta del bruto: horas × valor de la hora.</p>
+    <form class="f hf" id="fform" autocomplete="off">
+      <div><label for="fd">Día</label><input id="fd" type="date" required></div>
+      <div><label for="fh">Horas</label><input id="fh" inputmode="text" placeholder="8:00 o 8" required></div>
+      <div class="n"><label for="fn">Motivo (opcional)</label><input id="fn" maxlength="120" placeholder="Ej.: falta, llegada tarde"></div>
+      <button class="p" type="submit">Registrar falta</button>
+    </form>
+    <p class="msg" id="fmsg" role="status"></p>
+    <button id="bFList" class="more" type="button" aria-expanded="false"></button>
+    <div id="flist" hidden></div>
+  </details>
+
+  <details class="card" id="acard" open>
+    <summary><span class="ico">🎁</span>Aguinaldo (SAC)<span class="sb" id="sbA"></span></summary>
+    <p class="hint" style="margin-top:6px">Cuota completa = mitad de la base mensual. Proporcional = cuota × (meses trabajados ÷ 6). La base sale del sueldo o del precio hora × horas laborables; podés corregirla si el mejor sueldo del semestre es otro.</p>
+    <div class="f2">
+      <div><label for="agMeses">Meses trabajados en el semestre (0–6)</label><input id="agMeses" inputmode="decimal" placeholder="6"></div>
+      <div><label for="agBase">Base mensual bruta ($), opcional</label><input id="agBase" inputmode="decimal" placeholder="Automática desde sueldo/hora"></div>
+    </div>
+    <p style="margin:10px 0 0"><button class="p" id="bAg" type="button">Calcular / guardar</button></p>
+    <div class="stats" id="astats"></div>
+    <p class="hint" id="agHint"></p>
+    <p class="msg" id="amsg" role="status"></p>
+  </details>
+
   <details class="card" id="bcard" open>
     <summary><span class="ico">🏦</span>Horas a favor<span class="sb" id="sbB"></span></summary>
     <p class="hint" style="margin-top:6px">Dejá horas de un mes a favor para el mes siguiente, por ejemplo para pedir un día libre. Si hiciste 16 h en octubre y dejás 4 h a favor, en octubre cobrás 12 h y en noviembre arrancás con 4 h a favor. Si no las usás, las podés cobrar.</p>
@@ -405,15 +443,15 @@ button.more[aria-expanded="true"]::after{transform:rotate(-90deg)}
 <script>
 (function () {
   'use strict';
-  var KEY = 'horas-extras-v1', CK = 'horas-extras-cfg-v1', RK = 'horas-extras-rec-v1', BK = 'horas-extras-bank-v1';
-  var D1 = '#f76b1c', D2 = '#c2255c';
-  var PRESETS = [['Atardecer', '#f76b1c', '#c2255c'], ['Océano', '#0b72ff', '#00c2d6'], ['Bosque', '#0f9b6e', '#7bd34a'], ['Uva', '#7b2ff7', '#f107a3'],
+  var KEY = 'horas-extras-v1', CK = 'horas-extras-cfg-v1', RK = 'horas-extras-rec-v1', BK = 'horas-extras-bank-v1', FK = 'horas-extras-faltas-v1';
+  var D1 = '#0d7377', D2 = '#14b8a6';
+  var PRESETS = [['Menta', '#0d7377', '#14b8a6'], ['Atardecer', '#f76b1c', '#c2255c'], ['Océano', '#0b72ff', '#00c2d6'], ['Bosque', '#0f9b6e', '#7bd34a'], ['Uva', '#7b2ff7', '#f107a3'],
                  ['Dorado', '#f59f00', '#e8590c'], ['Noche', '#243b55', '#6a11cb'], ['Menta', '#12b886', '#1c7ed6'], ['Frutilla', '#e64980', '#ff922b']];
-  var items = [], bank = [], selected = null, lastSel = null, ok = true, showList = false, showBank = false;
+  var items = [], bank = [], faltas = [], selected = null, lastSel = null, ok = true, showList = false, showBank = false, showFaltas = false;
   var cfg = newCfg();
   var $ = function (id) { return document.getElementById(id); };
   var ARS = function (n) { return n.toLocaleString('es-AR', { style: 'currency', currency: 'ARS', maximumFractionDigits: 2 }); };
-  function newCfg() { return { sal: {}, hol: [], holn: {}, holY: [], wd: 8, sat: 4, desc: [], c1: D1, c2: D2, mode: 'auto', last: null, dirty: 0 }; }
+  function newCfg() { return { sal: {}, hol: [], holn: {}, holY: [], wd: 8, sat: 4, desc: [], c1: D1, c2: D2, mode: 'auto', last: null, dirty: 0, payMode: 'mensual', precioHora: null, gremio: '', agMeses: 6, agBase: null }; }
 
   // ---------- almacenamiento local ----------
   try { localStorage.setItem('_t', '1'); localStorage.removeItem('_t'); } catch (e) { ok = false; $('warn').hidden = false; }
@@ -431,6 +469,11 @@ button.more[aria-expanded="true"]::after{transform:rotate(-90deg)}
     return uniq(a.filter(function (x) { return x && RE_DATE.test(x.date) && Number.isInteger(x.min) && x.min > 0 && x.min <= 6000 && (x.k === 'guardar' || x.k === 'usar' || x.k === 'cobrar'); })
       .map(function (x) { return { id: String(x.id || uid()), date: x.date, min: x.min, k: x.k, note: String(x.note || '').slice(0, 200) }; }));
   }
+  function cleanFaltas(a) {
+    if (!Array.isArray(a)) return [];
+    return uniq(a.filter(function (x) { return x && RE_DATE.test(x.date) && Number.isInteger(x.min) && x.min > 0 && x.min <= 1440; })
+      .map(function (x) { return { id: String(x.id || uid()), date: x.date, min: x.min, note: String(x.note || '').slice(0, 120) }; }));
+  }
   function cleanCfg(c) {
     var o = newCfg();
     if (!c || typeof c !== 'object') return o;
@@ -447,6 +490,11 @@ button.more[aria-expanded="true"]::after{transform:rotate(-90deg)}
     if (c.mode === 'claro' || c.mode === 'oscuro') o.mode = c.mode;
     if (typeof c.last === 'string' && RE_DATE.test(c.last)) o.last = c.last;
     if (Number.isInteger(c.dirty) && c.dirty > 0) o.dirty = c.dirty;
+    if (c.payMode === 'hora' || c.payMode === 'mensual') o.payMode = c.payMode;
+    if (isFinite(+c.precioHora) && +c.precioHora > 0) o.precioHora = +c.precioHora;
+    if (typeof c.gremio === 'string') o.gremio = c.gremio.slice(0, 60);
+    if (isFinite(+c.agMeses) && +c.agMeses >= 0 && +c.agMeses <= 6) o.agMeses = +c.agMeses;
+    if (isFinite(+c.agBase) && +c.agBase > 0) o.agBase = +c.agBase;
     return o;
   }
   function jget(k, def) { try { var v = JSON.parse(localStorage.getItem(k) || 'null'); return v === null ? def : v; } catch (e) { return def; } }
@@ -454,12 +502,12 @@ button.more[aria-expanded="true"]::after{transform:rotate(-90deg)}
     var a = jget(KEY, []), legacy = jget(RK, []);
     if (!Array.isArray(a)) a = [];
     if (!Array.isArray(legacy)) legacy = [];
-    items = clean(a.concat(legacy)); bank = cleanBank(jget(BK, [])); cfg = cleanCfg(jget(CK, {}));
+    items = clean(a.concat(legacy)); bank = cleanBank(jget(BK, [])); faltas = cleanFaltas(jget(FK, [])); cfg = cleanCfg(jget(CK, {}));
     if (legacy.length) { write(); try { localStorage.removeItem(RK); } catch (e) {} }
   }
   function write() {
     if (!ok) return;
-    try { localStorage.setItem(KEY, JSON.stringify(items)); localStorage.setItem(BK, JSON.stringify(bank)); localStorage.setItem(CK, JSON.stringify(cfg)); }
+    try { localStorage.setItem(KEY, JSON.stringify(items)); localStorage.setItem(BK, JSON.stringify(bank)); localStorage.setItem(FK, JSON.stringify(faltas)); localStorage.setItem(CK, JSON.stringify(cfg)); }
     catch (e) { ok = false; $('warn').hidden = false; }
   }
   function save() { cfg.dirty = (cfg.dirty || 0) + 1; write(); backupNote(); if (sess && synced) { clearTimeout(timer); timer = setTimeout(function () { push(); }, 2500); } }
@@ -552,34 +600,76 @@ button.more[aria-expanded="true"]::after{transform:rotate(-90deg)}
   }
   // todo lo de un mes: horas por tipo, banco, horas que se pagan, bruto, descuentos y limpio
   function calc(ym) {
-    var w = { '1': 0, '50': 0, '100': 0 }, saved = 0, used = 0, cashed = 0;
+    var w = { '1': 0, '50': 0, '100': 0 }, saved = 0, used = 0, cashed = 0, lost = 0;
     items.forEach(function (x) { if (x.date.slice(0, 7) === ym) w[x.t] += x.min; });
     bank.forEach(function (x) {
       if (x.date.slice(0, 7) !== ym) return;
       if (x.k === 'guardar') saved += x.min; else if (x.k === 'usar') used += x.min; else cashed += x.min;
     });
+    faltas.forEach(function (x) { if (x.date.slice(0, 7) === ym) lost += x.min; });
     var tot = w['1'] + w['50'] + w['100'], left = Math.min(saved, tot), paid = {};
     ['1', '50', '100'].forEach(function (t) { var d = Math.min(w[t], left); left -= d; paid[t] = w[t] - d; });
     paid['1'] += cashed;
     var open = balBefore(ym), close = open + saved - used - cashed;
-    var s = salaryFor(ym), mm = monthMin(ym), hv = s && mm > 0 ? s.val / (mm / 60) : null;
+    var s = salaryFor(ym), mm = monthMin(ym);
+    var hv = null;
+    if (cfg.payMode === 'hora' && cfg.precioHora && cfg.precioHora > 0) hv = cfg.precioHora;
+    else if (s && mm > 0) hv = s.val / (mm / 60);
     var pm = paid['1'] + paid['50'] + paid['100'];
-    var gross = hv === null ? null : hv * (paid['1'] + paid['50'] * 1.5 + paid['100'] * 2) / 60;
-    var pct = descPct(), dsc = gross === null ? null : gross * pct / 100, neto = gross === null ? null : gross - dsc;
+    var grossExtras = hv === null ? null : hv * (paid['1'] + paid['50'] * 1.5 + paid['100'] * 2) / 60;
+    var faltas$ = hv === null ? null : hv * lost / 60;
+    // En modo hora el bruto del mes es solo lo de horas (ya es el sueldo). En modo mensual, gross = extras.
+    var gross = grossExtras;
+    var baseSal = (cfg.payMode === 'mensual' && s) ? s.val : 0;
+    var brutoTotal = (gross === null) ? null : baseSal + gross - (faltas$ || 0);
+    if (brutoTotal !== null && brutoTotal < 0) brutoTotal = 0;
+    var pct = descPct();
+    var baseDesc = brutoTotal;
+    var dsc = baseDesc === null ? null : baseDesc * pct / 100;
+    var neto = baseDesc === null ? null : baseDesc - dsc;
+    // compat: campos viejos
     var warn = [];
     if (saved > tot) warn.push('Dejaste a favor más horas de las que hiciste este mes.');
     if (used + cashed > open) warn.push('Usaste o cobraste más horas a favor de las que tenías al empezar el mes.');
-    return { ym: ym, w: w, tot: tot, saved: saved, used: used, cashed: cashed, paid: paid, paidMin: pm, open: open, close: close, hv: hv, gross: gross, pct: pct, desc: dsc, neto: neto, warn: warn, sal: s, mm: mm };
+    var eqMensual = null;
+    if (cfg.payMode === 'hora' && cfg.precioHora && mm > 0) eqMensual = cfg.precioHora * (mm / 60);
+    else if (s) eqMensual = s.val;
+    var agBase = (cfg.agBase && cfg.agBase > 0) ? cfg.agBase : eqMensual;
+    var agFull = agBase != null ? agBase / 2 : null;
+    var agMeses = (cfg.agMeses != null && isFinite(cfg.agMeses)) ? Math.max(0, Math.min(6, cfg.agMeses)) : 6;
+    var agProp = agFull != null ? agFull * (agMeses / 6) : null;
+    var valorExtras = hv === null ? null : hv * (paid['50'] * 0.5 + paid['100'] * 1) / 60;
+    var brutoMesSolo = null;
+    if (cfg.payMode === 'mensual' && s) brutoMesSolo = s.val;
+    else if (hv !== null) brutoMesSolo = hv * tot / 60;
+    // brutoTotal ya se calcula arriba; rehacer con bruto + extras - faltas
+    if (brutoMesSolo != null && valorExtras != null) {
+      brutoTotal = brutoMesSolo + valorExtras - (faltas$ || 0);
+      if (brutoTotal < 0) brutoTotal = 0;
+      var pct2 = descPct();
+      dsc = brutoTotal * pct2 / 100;
+      neto = brutoTotal - dsc;
+    }
+    var brutoSimple = brutoMesSolo;
+    return { ym: ym, w: w, tot: tot, saved: saved, used: used, cashed: cashed, paid: paid, paidMin: pm, open: open, close: close, hv: hv, gross: gross, grossExtras: grossExtras, brutoSimple: brutoSimple, brutoMesSolo: brutoMesSolo, valorExtras: valorExtras, faltasMin: lost, faltas$: faltas$, baseSal: baseSal, brutoTotal: brutoTotal, pct: pct, desc: dsc, neto: neto, warn: warn, sal: s, mm: mm, eqMensual: eqMensual, agFull: agFull, agProp: agProp, agMeses: agMeses, agBase: agBase };
   }
   function view() {
     if (selected !== 'todos') return calc(selected);
-    var a = { w: { '1': 0, '50': 0, '100': 0 }, tot: 0, saved: 0, used: 0, cashed: 0, paidMin: 0, open: 0, close: balAll(), gross: null, desc: null, neto: null, pct: descPct(), warn: [], all: true };
+    var a = { w: { '1': 0, '50': 0, '100': 0 }, tot: 0, saved: 0, used: 0, cashed: 0, paidMin: 0, open: 0, close: balAll(), gross: null, grossExtras: null, faltasMin: 0, faltas$: null, baseSal: 0, brutoTotal: null, desc: null, neto: null, pct: descPct(), warn: [], all: true, agFull: null, agProp: null };
     dataMonths().forEach(function (ym) {
       var c = calc(ym);
       ['1', '50', '100'].forEach(function (t) { a.w[t] += c.w[t]; });
       a.tot += c.tot; a.saved += c.saved; a.used += c.used; a.cashed += c.cashed; a.paidMin += c.paidMin;
-      if (c.gross !== null) { a.gross = (a.gross || 0) + c.gross; a.desc = (a.desc || 0) + c.desc; a.neto = (a.neto || 0) + c.neto; }
+      a.faltasMin += c.faltasMin || 0;
+      if (c.gross !== null) { a.gross = (a.gross || 0) + c.gross; a.grossExtras = (a.grossExtras || 0) + (c.grossExtras || 0); }
+      if (c.faltas$ != null) a.faltas$ = (a.faltas$ || 0) + c.faltas$;
+      if (c.brutoTotal != null) a.brutoTotal = (a.brutoTotal || 0) + c.brutoTotal;
+      if (c.desc !== null) a.desc = (a.desc || 0) + c.desc;
+      if (c.neto !== null) a.neto = (a.neto || 0) + c.neto;
+      a.baseSal += c.baseSal || 0;
       if (c.warn.length) a.warn.push(monthName(ym) + ': ' + c.warn.join(' '));
+      if (c.agFull != null) a.agFull = c.agFull;
+      if (c.agProp != null) a.agProp = c.agProp;
     });
     return a;
   }
@@ -608,6 +698,64 @@ button.more[aria-expanded="true"]::after{transform:rotate(-90deg)}
     else { b.className = 'bk'; b.textContent = cfg.last ? 'Todo respaldado. Última copia: ' + fdate(cfg.last) + '.' : ''; }
   }
 
+
+  function syncPayUI() {
+    var hora = cfg.payMode === 'hora';
+    if ($('boxMensual')) $('boxMensual').hidden = hora;
+    if ($('boxHora')) $('boxHora').hidden = !hora;
+    if ($('paySeg')) {
+      $('paySeg').querySelectorAll('button').forEach(function (b) {
+        b.classList.toggle('on', b.getAttribute('data-m') === cfg.payMode);
+      });
+    }
+    if ($('ph') && document.activeElement !== $('ph')) $('ph').value = cfg.precioHora ? cfg.precioHora.toLocaleString('es-AR', { maximumFractionDigits: 2 }) : '';
+    if ($('gr') && document.activeElement !== $('gr')) $('gr').value = cfg.gremio || '';
+    if ($('agMeses') && document.activeElement !== $('agMeses')) $('agMeses').value = cfg.agMeses != null ? String(cfg.agMeses).replace('.', ',') : '6';
+    if ($('agBase') && document.activeElement !== $('agBase')) $('agBase').value = cfg.agBase ? cfg.agBase.toLocaleString('es-AR', { maximumFractionDigits: 2 }) : '';
+  }
+
+  function renderFaltas() {
+    var shown = faltas.filter(inSel).sort(desc);
+    $('sbF').textContent = shown.length ? shown.length + ' reg.' : '';
+    fillList($('flist'), shown, function (x) {
+      var r = mk('div', 'rw');
+      var view = mk('div', 'view');
+      var left = mk('div');
+      left.appendChild(mk('b', '', fdate(x.date) + ' · ' + txt(x.min)));
+      left.appendChild(mk('div', 'nt2', x.note || 'Sin motivo'));
+      view.appendChild(left);
+      var del = mk('button', 'ib dg'); del.type = 'button'; del.innerHTML = '✕'; del.setAttribute('aria-label', 'Borrar falta');
+      del.onclick = function (e) { e.stopPropagation(); if (confirm('¿Borrar esta falta?')) { faltas = faltas.filter(function (z) { return z.id !== x.id; }); save(); render(); } };
+      view.appendChild(del);
+      r.appendChild(view);
+      return r;
+    }, 'Todavía no hay faltas en este período.', function (k) {
+      var m = 0; shown.forEach(function (x) { if (x.date.slice(0, 7) === k) m += x.min; }); return txt(m);
+    });
+    $('flist').hidden = !showFaltas;
+    $('bFList').setAttribute('aria-expanded', String(showFaltas));
+    $('bFList').textContent = (showFaltas ? 'Ocultar' : 'Ver') + ' faltas (' + shown.length + ')';
+  }
+
+  function renderAguinaldo(v) {
+    var c = selected === 'todos' ? v : calc(selected === 'todos' ? today().slice(0, 7) : selected);
+    if (selected === 'todos') {
+      // usar último mes con datos o actual
+      var ms = dataMonths();
+      c = calc(ms.length ? ms[ms.length - 1] : today().slice(0, 7));
+    }
+    fillStats($('astats'), [
+      ['Base mensual', c.agBase != null ? ARS(c.agBase) : '—'],
+      ['Cuota completa (½)', c.agFull != null ? ARS(c.agFull) : '—'],
+      ['Meses del semestre', String(c.agMeses != null ? c.agMeses : cfg.agMeses)],
+      ['Proporcional', c.agProp != null ? ARS(c.agProp) : '—']
+    ]);
+    $('sbA').textContent = c.agProp != null ? ARS(c.agProp) : '';
+    $('agHint').textContent = c.agFull != null
+      ? 'Fórmula: (base ÷ 2) × (meses ÷ 6). Completo = ' + ARS(c.agFull) + '.'
+      : 'Configurá sueldo o precio hora para calcular el aguinaldo.';
+  }
+
   function render() {
     var cur = today().slice(0, 7);
     if (selected === null) selected = cur;
@@ -622,12 +770,12 @@ button.more[aria-expanded="true"]::after{transform:rotate(-90deg)}
     if (lastSel !== selected) {
       lastSel = selected;
       var dd = (selected === 'todos' || selected === cur) ? today() : selected + '-' + p2(dim(selected));
-      $('d').value = dd; $('bd').value = dd;
+      $('d').value = dd; $('bd').value = dd; if ($('fd')) $('fd').value = dd;
     }
     var v = view();
     var sy = selected === 'todos' ? null : +selected.slice(0, 4);
     if (sy !== null && sy !== lastSY) { lastSY = sy; anio = sy; }
-    renderHero(v); renderChips(); renderItems(); renderBank(v); renderMonthCard(); renderDesc(); renderYear(); backupNote();
+    renderHero(v); renderChips(); renderItems(); renderBank(v); renderFaltas(); renderAguinaldo(v); renderMonthCard(); renderDesc(); renderYear(); backupNote(); syncPayUI();
     asegurarAnios();
   }
 
@@ -637,6 +785,7 @@ button.more[aria-expanded="true"]::after{transform:rotate(-90deg)}
     $('sbO').textContent = 'L–V ' + cfg.wd + ' h · Sáb ' + cfg.sat + ' h';
     var pl = $('hPills'); pl.innerHTML = '';
     [['Común', v.w['1']], ['50%', v.w['50']], ['100%', v.w['100']]].forEach(function (a) { if (a[1]) pl.appendChild(mk('span', '', a[0] + ' · ' + txt(a[1]))); });
+    if (v.faltasMin) pl.appendChild(mk('span', '', 'Faltas · ' + txt(v.faltasMin)));
     if (!pl.children.length) pl.appendChild(mk('span', '', 'Sin horas cargadas'));
     var n = [];
     if (v.saved) n.push('Dejadas a favor: ' + txt(v.saved));
@@ -644,19 +793,45 @@ button.more[aria-expanded="true"]::after{transform:rotate(-90deg)}
     if (v.saved || v.cashed) n.push('Horas que se pagan: ' + txt(v.paidMin));
     if (!v.all && v.open > 0) n.push('A favor desde antes: ' + txt(v.open));
     if (v.close !== 0) n.push((v.all ? 'Saldo a favor ahora: ' : 'Saldo a favor al cierre: ') + txt(v.close));
-    if (v.warn.length) n.push('⚠ Revisá las horas a favor');
+    if (v.warn.length) n.push('Revisá las horas a favor');
+    if (cfg.payMode === 'hora' && cfg.gremio) n.push('Gremio: ' + cfg.gremio);
     $('hNote').textContent = n.join(' · '); $('hNote').hidden = !n.length;
-    if (v.gross === null) {
+    var showMoney = v.brutoTotal != null || v.gross != null;
+    if (!showMoney) {
       $('hMoney').hidden = true; $('hNoSal').hidden = false;
-      $('hNoSal').textContent = selected === 'todos' ? 'Cargá el sueldo de algún mes para ver los montos.' : 'Cargá tu sueldo más abajo para ver cuánto cobrás.';
+      $('hNoSal').textContent = cfg.payMode === 'hora'
+        ? 'Cargá el precio de la hora (planilla/gremio) más abajo para ver el bruto y el limpio.'
+        : (selected === 'todos' ? 'Cargá el sueldo de algún mes para ver los montos.' : 'Cargá tu sueldo más abajo para ver cuánto cobrás.');
     } else {
       $('hMoney').hidden = false; $('hNoSal').hidden = true;
-      $('hGross').textContent = ARS(v.gross); $('hDescL').textContent = 'Descuentos (' + fmtPct(v.pct) + '%)';
-      $('hDesc').textContent = '−\u00a0' + ARS(v.desc); $('hNeto').textContent = ARS(v.neto);
+      // Bruto total del mes (sueldo fijo + extras - faltas, o solo horas en modo gremio)
+      var brutoShow = v.brutoTotal != null ? v.brutoTotal : v.gross;
+      $('hGross').textContent = ARS(v.brutoMesSolo != null ? v.brutoMesSolo : brutoShow);
+      if ($('hExtras')) $('hExtras').textContent = ARS(v.valorExtras != null ? v.valorExtras : 0);
+      var descLabel = 'Descuentos (' + fmtPct(v.pct) + '%)';
+      if (v.faltas$ && v.faltas$ > 0) descLabel = 'Faltas + desc. (' + fmtPct(v.pct) + '%)';
+      $('hDescL').textContent = descLabel;
+      var restas = (v.desc || 0);
+      // mostrar solo descuentos % en esa celda; faltas ya restadas del bruto
+      $('hDesc').textContent = '−\u00a0' + ARS(v.desc || 0);
+      $('hNeto').textContent = ARS(v.neto);
+      // desglose extra bajo el hero si existe el contenedor
+      var det = $('hDet');
+      if (det) {
+        var lines = [];
+        if (cfg.payMode === 'mensual' && v.baseSal) lines.push('Sueldo fijo: ' + ARS(v.baseSal));
+        if (v.brutoMesSolo != null) lines.push('Sueldo bruto del mes: ' + ARS(v.brutoMesSolo));
+        if (v.valorExtras != null) lines.push('Valor de las extras: ' + ARS(v.valorExtras));
+        else if (v.gross != null && cfg.payMode === 'hora') lines.push('Bruto por horas: ' + ARS(v.gross));
+        if (v.faltas$ != null && v.faltas$ > 0) lines.push('Faltas: −' + ARS(v.faltas$));
+        if (v.agProp != null && !v.all) lines.push('Aguinaldo prop. (ref.): ' + ARS(v.agProp));
+        det.textContent = lines.join(' · ');
+        det.hidden = !lines.length;
+      }
     }
   }
 
-  function renderChips() {
+function renderChips() {
     var box = $('months'); box.innerHTML = '';
     monthsSet().slice(0, 12).forEach(function (k) {
       var c = calc(k), b = mk('button', 'mchip' + (selected === k ? ' on' : ''));
@@ -692,7 +867,7 @@ button.more[aria-expanded="true"]::after{transform:rotate(-90deg)}
   function renderMonthCard() {
     var card = $('mcard'); card.hidden = selected === 'todos'; if (selected === 'todos') return;
     var ym = selected, c = calc(ym), s = c.sal;
-    $('mTitle').textContent = 'Sueldo';
+    $('mTitle').textContent = cfg.payMode === 'hora' ? 'Precio hora / saldo' : 'Sueldo';
     $('sbM').textContent = s ? s.val.toLocaleString('es-AR', { style: 'currency', currency: 'ARS', maximumFractionDigits: 0 }) : 'sin cargar';
     if (document.activeElement !== $('sal')) $('sal').value = s ? s.val.toLocaleString('es-AR', { maximumFractionDigits: 2 }) : '';
     $('salHint').textContent = !s ? 'Todavía no cargaste el sueldo. Se usa desde este mes en adelante hasta que lo cambies. Cargá el sueldo bruto, antes de descuentos.'
@@ -702,7 +877,11 @@ button.more[aria-expanded="true"]::after{transform:rotate(-90deg)}
     fillStats($('stats'), [
       ['Horas laborables', txt(c.mm)], ['Valor de la hora', c.hv !== null ? ARS(c.hv) : '—'],
       ['Hora al 50% / 100%', c.hv !== null ? ARS(c.hv * 1.5) + ' / ' + ARS(c.hv * 2) : '—'],
-      ['Sueldo + extras limpio', clean2 !== null ? ARS(clean2) : '—']
+      ['Sueldo bruto del mes', c.brutoMesSolo !== null ? ARS(c.brutoMesSolo) : '—'],
+      ['Valor de las extras', c.valorExtras !== null ? ARS(c.valorExtras) : '—'],
+      ['Bruto del mes', c.brutoTotal !== null ? ARS(c.brutoTotal) : '—'],
+      ['Faltas', c.faltasMin ? txt(c.faltasMin) + (c.faltas$ != null ? ' · −' + ARS(c.faltas$) : '') : 'ninguna'],
+      ['Neto limpio', c.neto !== null ? ARS(c.neto) : '—']
     ]);
     var hs = $('hols'); hs.innerHTML = '';
     var yy = +ym.slice(0, 4), mapa = {};
@@ -854,7 +1033,49 @@ button.more[aria-expanded="true"]::after{transform:rotate(-90deg)}
   $('bSal').onclick = function () {
     var v = money($('sal').value);
     if (v === null) return say('Sueldo no válido. Escribí solo números, por ejemplo 1.250.000 (coma para los centavos).', false, 'hmsg');
-    cfg.sal[selected] = v; save(); render(); $('salHint').textContent = 'Sueldo guardado para ' + monthName(selected) + '. Se usa en los meses siguientes hasta que lo cambies.';
+    cfg.sal[selected] = v; cfg.payMode = 'mensual'; save(); render(); $('salHint').textContent = 'Sueldo guardado para ' + monthName(selected) + '. Se usa en los meses siguientes hasta que lo cambies.';
+  };
+  if ($('paySeg')) $('paySeg').onclick = function (e) {
+    var b = e.target.closest('button'); if (!b) return;
+    cfg.payMode = b.getAttribute('data-m'); save(); render();
+  };
+  if ($('bPh')) $('bPh').onclick = function () {
+    var v = money($('ph').value);
+    if (v === null) return say('Precio de hora no válido.', false, 'hmsg');
+    cfg.precioHora = v; cfg.gremio = ($('gr').value || '').trim().slice(0, 60); cfg.payMode = 'hora';
+    save(); render(); say('Precio hora guardado' + (cfg.gremio ? ' · ' + cfg.gremio : '') + '.', true, 'hmsg');
+  };
+  if ($('bAg')) $('bAg').onclick = function () {
+    var m = parseFloat(String($('agMeses').value || '').replace(',', '.'));
+    if (!isFinite(m) || m < 0 || m > 6) return say('Meses entre 0 y 6.', false, 'amsg');
+    cfg.agMeses = Math.round(m * 100) / 100;
+    if (($('agBase').value || '').trim() === '') cfg.agBase = null;
+    else {
+      var base = money($('agBase').value);
+      if (base === null) return say('Base no válida.', false, 'amsg');
+      cfg.agBase = base;
+    }
+    save(); render(); say('Aguinaldo actualizado.', true, 'amsg');
+  };
+  if ($('bFList')) $('bFList').onclick = function () { showFaltas = !showFaltas; render(); };
+  if ($('fform')) $('fform').onsubmit = function (e) {
+    e.preventDefault();
+    var d = $('fd').value, note = ($('fn').value || '').trim();
+    var min = (function (s) {
+      s = String(s || '').trim().toLowerCase().replace(',', '.');
+      if (!s) return null;
+      var m;
+      if ((m = s.match(/^(\d+)h(?:oras?)?(?:\s*(\d+)\s*m(?:in)?)?$/))) return (+m[1]) * 60 + (+(m[2] || 0));
+      if ((m = s.match(/^(\d+)\s*m(?:in)?$/))) return +m[1];
+      if ((m = s.match(/^(\d+):(\d{1,2})$/))) return (+m[1]) * 60 + (+m[2]);
+      if ((m = s.match(/^(\d+(?:\.\d+)?)$/))) return Math.round(parseFloat(m[1]) * 60);
+      return null;
+    })($('fh').value);
+    if (!d) return say('Elegí el día.', false, 'fmsg');
+    if (!okMin(min, 1440)) return say('Horas no válidas (ej. 8:00 o 8).', false, 'fmsg');
+    faltas.push({ id: uid(), date: d, min: min, note: note });
+    $('fh').value = ''; $('fn').value = '';
+    save(); render(); say('Falta registrada.', true, 'fmsg');
   };
   $('bHol').onclick = function () {
     var d = $('hd').value;
@@ -885,7 +1106,7 @@ button.more[aria-expanded="true"]::after{transform:rotate(-90deg)}
 
   // ---------- copias ----------
   function backupBody() { return JSON.stringify({ v: 4, items: items, bank: bank, cfg: cfgOut() }, null, 2); }
-  function cfgOut() { return { sal: cfg.sal, hol: cfg.hol, holn: cfg.holn, holY: cfg.holY, wd: cfg.wd, sat: cfg.sat, desc: cfg.desc, c1: cfg.c1, c2: cfg.c2, mode: cfg.mode }; }
+  function cfgOut() { return { sal: cfg.sal, hol: cfg.hol, holn: cfg.holn, holY: cfg.holY, wd: cfg.wd, sat: cfg.sat, desc: cfg.desc, c1: cfg.c1, c2: cfg.c2, mode: cfg.mode, payMode: cfg.payMode, precioHora: cfg.precioHora, gremio: cfg.gremio, agMeses: cfg.agMeses, agBase: cfg.agBase }; }
   function markBackup() { cfg.last = today(); cfg.dirty = 0; write(); backupNote(); }
   function download(name, mime, body) { var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([body], { type: mime })); a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(a.href); }, 3000); }
   $('bJson').onclick = function () { download('mis-horitas-' + today() + '.json', 'application/json', backupBody()); markBackup(); say('Copia descargada.', true, 'fmsg'); };
@@ -921,7 +1142,7 @@ button.more[aria-expanded="true"]::after{transform:rotate(-90deg)}
   };
   $('bClear').onclick = function () {
     if ((items.length || bank.length) && confirm('¿Borrar TODAS las horas y movimientos cargados? Si no tenés una copia, no se pueden recuperar.')) {
-      items = []; bank = []; save(); render();
+      items = []; bank = []; faltas = []; save(); render();
     }
   };
 
@@ -934,6 +1155,8 @@ button.more[aria-expanded="true"]::after{transform:rotate(-90deg)}
     items = items.concat(add);
     var hb = {}; bank.forEach(function (x) { hb[x.id] = 1; });
     var addB = cleanBank(raw.bank).filter(function (x) { return !hb[x.id]; }); bank = bank.concat(addB);
+    var hf = {}; faltas.forEach(function (x) { hf[x.id] = 1; });
+    var addF = cleanFaltas(raw.faltas).filter(function (x) { return !hf[x.id]; }); faltas = faltas.concat(addF);
     if (raw.cfg) {
       var c = cleanCfg(raw.cfg);
       Object.keys(c.sal).forEach(function (k) { if (!(k in cfg.sal)) cfg.sal[k] = c.sal[k]; });
@@ -943,13 +1166,18 @@ button.more[aria-expanded="true"]::after{transform:rotate(-90deg)}
       c.desc.forEach(function (d) { var dup = cfg.desc.some(function (x) { return x.id === d.id || (x.name === d.name && x.pct === d.pct); }); if (!dup) cfg.desc.push(d); });
       if (cfg.c1 === D1 && cfg.c2 === D2 && cfg.mode === 'auto') { cfg.c1 = c.c1; cfg.c2 = c.c2; cfg.mode = c.mode; }
       if (cfg.wd === 8 && cfg.sat === 4) { cfg.wd = c.wd; cfg.sat = c.sat; $('wd').value = cfg.wd; $('st').value = cfg.sat; }
+      if (!cfg.precioHora && c.precioHora) cfg.precioHora = c.precioHora;
+      if (!cfg.gremio && c.gremio) cfg.gremio = c.gremio;
+      if (c.payMode === 'hora' || c.payMode === 'mensual') { if (cfg.payMode === 'mensual' && c.payMode === 'hora') cfg.payMode = c.payMode; }
+      if (cfg.agMeses === 6 && c.agMeses != null) cfg.agMeses = c.agMeses;
+      if (!cfg.agBase && c.agBase) cfg.agBase = c.agBase;
     }
-    return { add: add.length, addB: addB.length };
+    return { add: add.length, addB: addB.length + addF.length };
   }
   function replaceData(raw) {
     raw = raw || {};
-    items = clean((Array.isArray(raw.items) ? raw.items : []).concat(Array.isArray(raw.rec) ? raw.rec : [])); bank = cleanBank(raw.bank);
-    var c = cleanCfg(raw.cfg); cfg.sal = c.sal; cfg.hol = c.hol; cfg.holn = c.holn; cfg.holY = c.holY; cfg.desc = c.desc; cfg.wd = c.wd; cfg.sat = c.sat; cfg.c1 = c.c1; cfg.c2 = c.c2; cfg.mode = c.mode;
+    items = clean((Array.isArray(raw.items) ? raw.items : []).concat(Array.isArray(raw.rec) ? raw.rec : [])); bank = cleanBank(raw.bank); faltas = cleanFaltas(raw.faltas);
+    var c = cleanCfg(raw.cfg); cfg.sal = c.sal; cfg.hol = c.hol; cfg.holn = c.holn; cfg.holY = c.holY; cfg.desc = c.desc; cfg.wd = c.wd; cfg.sat = c.sat; cfg.c1 = c.c1; cfg.c2 = c.c2; cfg.mode = c.mode; cfg.payMode = c.payMode; cfg.precioHora = c.precioHora; cfg.gremio = c.gremio; cfg.agMeses = c.agMeses; cfg.agBase = c.agBase;
     $('wd').value = cfg.wd; $('st').value = cfg.sat;
   }
 
@@ -959,7 +1187,7 @@ button.more[aria-expanded="true"]::after{transform:rotate(-90deg)}
   var SK = 'horas-extras-sb-v1', OWN = 'horas-extras-owner-v1';
   var sess = null, synced = false, timer = null, busy = false, again = false, cst = '';
   function cmsg(t, good) { say(t, good, 'cmsg'); }
-  function snap() { return { items: items, bank: bank, cfg: cfgOut() }; }
+  function snap() { return { items: items, bank: bank, faltas: faltas, cfg: cfgOut() }; }
   function chip() {
     var c = $('acc'); c.innerHTML = '';
     if (sess) {
@@ -1021,7 +1249,7 @@ button.more[aria-expanded="true"]::after{transform:rotate(-90deg)}
     var has = items.length || bank.length || Object.keys(cfg.sal).length || cfg.hol.length || cfg.desc.length;
     if (own && id && own !== id && has) {
       if (!confirm('Este teléfono tiene datos de otra cuenta. Para entrar con esta cuenta se borran de acá (siguen guardados en la nube de la otra cuenta). ¿Continuar?')) { cmsg('Entrada cancelada.'); return Promise.resolve(); }
-      items = []; bank = []; cfg = newCfg(); write(); $('wd').value = cfg.wd; $('st').value = cfg.sat;
+      items = []; bank = []; faltas = []; cfg = newCfg(); write(); $('wd').value = cfg.wd; $('st').value = cfg.sat;
     }
     try { if (id) localStorage.setItem(OWN, id); } catch (e) {}
     $('cp').value = ''; setSess(j); showCloud(); cmsg('Sesión iniciada. Sincronizando…', true);
